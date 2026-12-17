@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Érudits · Accueil</title>
+<meta name="apple-mobile-web-app-title" content="Érudits">
+<meta name="application-name" content="Érudits">
+<meta name="theme-color" content="#4F1964">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // Ouvert depuis l'icône de l'écran d'accueil (adresse se terminant par #ouvrir) : on va directement à l'app.
+  var APP = "https://script.google.com/a/macros/leseruditsasbl.be/s/AKfycbzB3NjDnASz4PSCjHMxde_V75vSUK51lFZdcuUw4G1Js01CIJFItdhNJsEcHMXLEmrv/exec";
+  if (location.hash === "#ouvrir") location.replace(APP);
+</script>
+<style>
+  :root { --mauve: #4F1964; --lavande: #F3ECF7; --texte: #2b2b2b; --gris: #6b6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+         background: var(--lavande); color: var(--texte); padding: 24px; }
+  main { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; padding: 32px 24px; text-align: center; }
+  img.logo { width: 220px; max-width: 80%; height: auto; }
+  h1 { font-size: 20px; font-weight: 600; color: var(--mauve); margin: 20px 0 6px; }
+  p { margin: 0; color: var(--gris); font-size: 15px; line-height: 1.5; }
+  a.btn { display: block; margin: 24px 0 0; padding: 14px; border-radius: 12px; background: var(--mauve);
+          color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .etapes { text-align: left; margin-top: 24px; padding-top: 20px; border-top: 1px solid #eee; }
+  .etapes b { color: var(--mauve); }
+  ol { margin: 8px 0 0; padding-left: 20px; color: var(--texte); font-size: 14px; line-height: 1.7; }
+  button.prep { margin-top: 12px; width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--mauve);
+                background: #fff; color: var(--mauve); font-weight: 600; font-size: 15px; }
+  .ok { display: none; margin-top: 10px; font-size: 14px; color: var(--mauve); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Les Érudits ASBL – Accompagnement et soutien scolaire">
+  <h1>Accueil · Présences et inscriptions</h1>
+  <p>Réservé à l'équipe. Connexion avec un compte @leseruditsasbl.be et un code personnel.</p>
+  <a class="btn" id="ouvrir" href="#">Ouvrir l'app</a>
+
+  <div class="etapes">
+    <b>Mettre l'icône sur l'iPhone</b>
+    <ol>
+      <li>Touchez « Préparer l'icône » ci-dessous.</li>
+      <li>Touchez le bouton Partager de Safari.</li>
+      <li>Choisissez « Sur l'écran d'accueil », puis « Ajouter ».</li>
+    </ol>
+    <button class="prep" id="prep" type="button">Préparer l'icône</button>
+    <div class="ok" id="ok">C'est prêt : faites maintenant Partager → « Sur l'écran d'accueil ».</div>
+  </div>
+</main>
+<script>
+  document.getElementById("ouvrir").href = APP;
+  document.getElementById("prep").addEventListener("click", function () {
+    history.replaceState(null, "", "#ouvrir");
+    document.getElementById("ok").style.display = "block";
+  });
+</script>
+</body>
+</html>
